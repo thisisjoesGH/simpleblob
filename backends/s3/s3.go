@@ -492,7 +492,7 @@ func New(ctx context.Context, opt Options) (*Backend, error) {
 		return nil, fmt.Errorf("unsupported scheme for S3: %q, use http or https", u.Scheme)
 	}
 
-	creds := credentials.NewStaticV4(opt.AccessKey, opt.SecretKey, "")
+	creds := credentials.NewStaticV2(opt.AccessKey, opt.SecretKey, "")
 	if opt.AccessKeyFile != "" {
 		creds = credentials.New(&FileSecretsCredentials{
 			AccessKeyFile:   opt.AccessKeyFile,
